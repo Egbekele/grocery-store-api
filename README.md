@@ -5,15 +5,16 @@ Shoppers can browse and filter products, and admins can manage the categories.
 
 For this project I built the categories feature, fixed two bugs and wrote unit tests.
 The website and starter code were provided by Year Up United. I added the holiday
-welcome screen with help from AI.
+welcome screen and the category tiles with help from AI.
 
 ## The Store
 
 ![Welcome screen](images/welcome.png)
 
-Shoppers can filter by category, price and type. The category list comes from my API.
+**Start shopping** slides down to the store. Shoppers can pick a category tile, or filter by
+price and type. The categories come from my API.
 
-![Store with the category filter open](images/home.png)
+![Store with the Dairy & Eggs tile picked](images/home.png)
 
 ## Only Admins Can Change Categories
 
