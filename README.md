@@ -45,21 +45,42 @@ flowchart LR
 
 ## Bugs I Fixed
 
-1. **Missing products:** search only showed 24 of the 62 products, because it hid any that weren't featured.
-2. **Stock didn't save:** updating a product skipped the stock, so the new number was lost.
+| Bug | What was wrong | How I fixed it |
+|---|---|---|
+| Search was hiding products | Only 24 of the 62 products showed, because it only let featured ones through | I removed that filter |
+| New stock numbers didn't save | Updating a product skipped the stock | I added the missing line |
 
-I wrote a unit test for each fix.
+I wrote a unit test for each fix, and both pass.
 
-## Interesting Code
+## My Favorite Code
 
 ```java
-Category category = categoryService.getById(id);
-if (category == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-
-return category;
+@PostMapping
+@PreAuthorize("hasRole('ROLE_ADMIN')")
+public ResponseEntity<Category> addCategory(@RequestBody Category category)
+{
+    Category saved = categoryService.create(category);
+    return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+}
 ```
 
-This code gets a category by its id, using the method I wrote in CategoryService. If the category isn't found, it responds with a 404 Not Found. If it is found, it returns the category.
+This code adds a new category to the store. Before anything runs, it checks if you're an admin.
+If you are, the new category gets saved. If you're a shopper, it stops you.
+I like it because one line keeps the store safe.
+
+## Looking Back
+
+**What I liked that I did**
+
+- Revising for the project
+- Adding a holiday welcome screen
+- Using branches
+
+**What I would do differently**
+
+- Start coding sooner, so there is time for the cart
+- Use the GitHub board more often
+- Do more practice projects
 
 ## How to Run It
 
